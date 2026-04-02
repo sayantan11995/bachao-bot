@@ -220,7 +220,7 @@ async function handleOnboarding(msg, user, text) {
   }
 
   // First interaction — send welcome question
-  if (state.step === 0 && !state.asked) {
+  if (state.step === 0 && !state.data.asked) {
     setOnboardingStep(phone, 0, { ...state.data, asked: true });
     const question = typeof step.question === 'function' ? step.question() : step.question;
     await msg.reply(question);
